@@ -30,6 +30,8 @@ Use x86-64 [Git for Windows](https://gitforwindows.org/) and run bootstrap from 
 
 Bootstrap installs MSYS2 builds of zsh, wget, and libnettle into the Git installation. This step needs administrator privileges: enable Windows sudo or run Git Bash as administrator.
 
+Bootstrap also copies the pwsh startup file to `$PROFILE.CurrentUserAllHosts` and writes the environment variables declared in `profiles/*/*.ps1` into the registry (see [profile.ps1](profile.ps1)); rerun `bootstrap.sh upgrade` after changing those scripts.
+
 ## Features
 
 The included zsh setup uses [zinit](https://github.com/zdharma-continuum/zinit) to manage tools and plugins:

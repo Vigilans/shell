@@ -4,8 +4,8 @@
 # args runs the full standalone bootstrap (the original behavior).
 #
 #   prepare      install OS packages + clone zinit (when $SHELL is zsh)
-#   install      copy entry dotfiles into $HOME + warm zinit (zsh users)
-#   upgrade      zinit/plugin update + completion cleanup (zsh users)
+#   install      copy entry dotfiles into $HOME + warm zinit (zsh users) + Windows environment
+#   upgrade      zinit/plugin update + completion cleanup (zsh users) + Windows environment
 #   bootstrap    prepare + ~/.config/shell symlink + install (standalone path)
 
 set -eu
@@ -110,6 +110,11 @@ install() {
     if [ -d "$ZINIT_HOME/.git" ]; then
         TERM="${TERM:-dumb}" zsh -sic '@zinit-scheduler burst'
     fi
+
+    # Write the environment variables declared in profiles/*/*.ps1 into the Windows registry
+    if [ "$(uname -o)" = Msys ] && command -v pwsh &> /dev/null; then
+        pwsh -NoProfile -File "$(cygpath -w "$SHELL_HOME/profile.ps1")"
+    fi
 }
 
 upgrade() {
@@ -127,6 +132,10 @@ upgrade() {
             zi compinit || rc=$?
             exit $rc
         '
+    fi
+
+    if [ "$(uname -o)" = Msys ] && command -v pwsh &> /dev/null; then
+        pwsh -NoProfile -File "$(cygpath -w "$SHELL_HOME/profile.ps1")"
     fi
 }
 
