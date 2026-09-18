@@ -1,5 +1,5 @@
 # History file
-HISTFILE=~/.histfile
+HISTFILE=~/.zsh_history
 HISTSIZE=1000
 SAVEHIST=100000
 setopt histignorespace                                          # Don't save commands that start with space
