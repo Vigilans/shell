@@ -14,4 +14,3 @@ Set-PSReadLineOption -PredictionSource History                  # Inline suggest
 
 # Miscellaneous
 Set-PSReadLineOption -BellStyle None                            # No beep
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8        # Windows consoles default to the OEM code page, which cannot draw the prompt symbols
