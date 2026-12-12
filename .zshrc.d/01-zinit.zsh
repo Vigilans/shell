@@ -144,7 +144,8 @@ zinit light ClementTsang/bottom
 
 # `vivid` colorizes output of commands
 zinit ice wait lucid from'gh-r' id-as as'null' bpick"*$(HOST_TRIPLET_APPLE_USE_INTEL=1 host_triplet)*" mv'vivid*/vivid vivid' atpull'%atclone' atclone'
-    ln -svf $PWD/vivid $ZPFX/bin'
+    ln -svf $PWD/vivid $ZPFX/bin
+    ./vivid generate one-dark > ls-colors-one-dark.tmp && mv -f ls-colors-one-dark.tmp ls-colors-one-dark'
 zinit load sharkdp/vivid
 
 # `gh` github cli

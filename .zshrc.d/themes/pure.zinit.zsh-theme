@@ -206,8 +206,3 @@ precmd_pipestatus() {
     fi
 }
 add-zsh-hook precmd precmd_pipestatus
-
-# Setup LS_COLORS
-if command vivid generate one-dark 1>/dev/null 2>&1; then
-    export LS_COLORS="$(command vivid generate one-dark)"
-fi
